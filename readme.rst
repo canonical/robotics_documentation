@@ -159,6 +159,7 @@ Notes for maintainers
   instead of editing shared upstream word lists.
 * When adjusting documentation structure, update the relevant index or toctree
   pages under `docs/ <docs/>`__.
+* The last migration was done on top of the Sphinx Stack 3.0.
 
 Resources
 ---------
