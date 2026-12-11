@@ -1,7 +1,3 @@
----
-sequential_nav: none
----
-
 # Explanation
 
 % Include start summary
@@ -52,4 +48,17 @@ security/index
 :maxdepth: 2
 
 observability/index
+```
+
+## Workshop
+
+```{include} workshop/index.rst
+   :start-after: .. Include start summary
+   :end-before: .. Include stop summary
+```
+
+```{toctree}
+:maxdepth: 2
+
+workshop/index
 ```

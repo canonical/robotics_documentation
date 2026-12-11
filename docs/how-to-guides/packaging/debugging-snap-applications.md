@@ -3,7 +3,8 @@
 # Debug Snap Applications
 
 ```{important} Before you start
-1. This how-to guide builds on concepts from [Tutorial 2: Packaging complex robotics software with snaps](/tutorials/snaps-core/packaging-complex-robotics-software-with-snaps.md).
+1. This how-to guide builds on concepts from
+   {ref}`Tutorial 2: Packaging complex robotics software with snaps <tutorials-snaps-core-packaging-complex-robotics-software-with-snaps>`.
   While it’s strongly advised to have followed this tutorial before starting,
   it is not mandatory to proceed with this guide.
 2. This guide assumes you have a basic understanding of snaps.
@@ -14,7 +15,8 @@
 When developing a snap, things can go wrong.
 In this how-to guide, we will explore some common ways to debug a snap.
 
-Starting from the results of [Tutorial 2: Packaging complex robotics software with snaps](/tutorials/snaps-core/packaging-complex-robotics-software-with-snaps.md),
+Starting from the results of
+{ref}`Tutorial 2: Packaging complex robotics software with snaps <tutorials-snaps-core-packaging-complex-robotics-software-with-snaps>`,
 we will now use a modified source code with intentional errors to learn
 how to debug and fix issues in our snaps.
 
@@ -23,11 +25,11 @@ the modified source code as described in the `setup` section below.
 
 Since the build of the snap itself can go wrong.
 `Snapcraft` offers multiple ways to introspect the instance state and files.
-The Explanation Documentation: [*Debug snap build*](https://ubuntu.com/robotics/docs/debug-the-build-of-a-snap),
+The Explanation Documentation: [*Debug snap build*](#explanations-snaps-debug-the-build-of-a-snap),
 is a great place to learn about this.
 When the build went right and this is the run-time that is causing issues,
 snap also offers multiple ways to debug it.
-The Explanation Documentation: [*Debug a snap application*](https://ubuntu.com/robotics/docs/debug-a-snap-application),
+The Explanation Documentation: [*Debug a snap application*](#explanations-snaps-debug-a-snap-application),
 is a great place to learn about this.
 
 ## Setup

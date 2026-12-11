@@ -1,7 +1,3 @@
----
-sequential_nav: none
----
-
 # Tutorials
 
 % Include start summary
@@ -54,4 +50,18 @@ snaps-core/index
 :maxdepth: 2
 
 observability/index
+```
+
+## Set up a CI pipeline for your snap
+
+```{include} snap-ci-with-github-actions.md
+   :start-after: % Include start summary
+   :end-before: % Include stop summary
+```
+
+```{toctree}
+:includehidden:
+:maxdepth: 2
+
+snap-ci-with-github-actions
 ```

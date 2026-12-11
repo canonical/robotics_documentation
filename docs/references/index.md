@@ -1,7 +1,3 @@
----
-sequential_nav: none
----
-
 # Reference
 
 % Include start summary
@@ -79,4 +75,18 @@ observability/index
 :includehidden:
 
 ref_architecture/reference_architecture
+```
+
+## Snap CI workflows
+
+```{include} snap-ci/index.md
+   :start-after: % Include start summary
+   :end-before: % Include stop summary
+```
+
+```{toctree}
+:maxdepth: 2
+:includehidden:
+
+snap-ci/index
 ```
