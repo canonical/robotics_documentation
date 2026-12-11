@@ -14,10 +14,10 @@ on:
         type: string
         default: 'docs/tutorials/snaps-core/packaging-ros-application-as-snap.md'
       runner_image:
-        description: 'Runner image (host); snapcraft builds in an LXD container regardless'
+        description: 'Host runner image; tutorial testing runs in a Workshop VM'
         required: true
         type: string
-        default: 'ubuntu-latest'
+        default: 'ubuntu-26.04'
       model:
         description: 'Model to drive the tester (provider/model)'
         required: true
@@ -38,43 +38,32 @@ concurrency:
 jobs:
   tutorial-test:
     name: Test tutorial
-    runs-on: ${{ inputs.runner_image || 'ubuntu-latest' }}
-    timeout-minutes: 60
-    env:
-      TUTORIAL_PATH: ${{ inputs.tutorial_path || 'docs/tutorials/snaps-core/packaging-ros-application-as-snap.md' }}
-      OPENCODE_MODEL: ${{ inputs.model || 'openrouter/moonshotai/kimi-k3' }}
-      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-      REPORT_FILE: tutorial-report.md
-      ENV_FILE: tutorial-env.txt
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    runs-on: ${{ inputs.runner_image || 'ubuntu-26.04' }}
+    timeout-minutes: 90
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Run the tutorial with an AI agent
-        id: test
-        run: .github/workflows/tutorial-test/run-tutorial-test.sh
-        # The job must stay green even if the tutorial is broken or the agent
-        # errors; findings are reported via the job summary and an issue.
-        continue-on-error: true
-
-      - name: Publish report and open an issue on failure
-        if: always()
-        env:
-          RESULT: ${{ steps.test.outputs.RESULT || 'fail' }}
-          # Use the resolved absolute paths from the test step; fall back to the
-          # job-level env values if the test step never ran.
-          REPORT_FILE: ${{ steps.test.outputs.REPORT_FILE || env.REPORT_FILE }}
-          ENV_FILE: ${{ steps.test.outputs.ENV_FILE || env.ENV_FILE }}
-        run: .github/workflows/tutorial-test/report-to-issue.sh
-
-      - name: Upload report artifact
-        if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/checkout@v7
         with:
-          name: tutorial-test-report
-          path: |
-            ${{ steps.test.outputs.REPORT_FILE || env.REPORT_FILE }}
-            ${{ steps.test.outputs.ENV_FILE || env.ENV_FILE }}
-          if-no-files-found: warn
+          persist-credentials: false
+
+      - name: Launch Workshop VM
+        uses: canonical/launch-workshop@v1
+        with:
+          workshop: docstunt
+
+      - name: Test tutorial and report findings
+        id: test
+        uses: canonical/docstunt-sdk@latest
+        with:
+          tutorial-path: ${{ inputs.tutorial_path || 'docs/tutorials/snaps-core/packaging-ros-application-as-snap.md' }}
+          skill-path: .github/workflows/tutorial-test/.agents/skills/packaging-ros-application-as-snap/SKILL.md
+          workshop-name: docstunt
+          model: ${{ inputs.model || 'openrouter/moonshotai/kimi-k3' }}
+          timeout: 60m
+          openrouter-api-key: ${{ secrets.OPENROUTER_API_KEY }}
+          publish-ticket: ${{ github.event_name != 'pull_request' }}
+          issue-labels: tutorial-test,documentation
+          github-token: ${{ github.token }}
+          # Findings are nonblocking; configuration and publication errors are not.
+          fail-on-error: 'false'
