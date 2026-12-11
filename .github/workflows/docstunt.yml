@@ -1,6 +1,6 @@
 # Periodically test a documentation tutorial with an AI agent and report
 # findings as GitHub issues.
-name: AI tutorial test
+name: DocStunt
 
 on:
   schedule:
@@ -13,19 +13,11 @@ on:
         required: true
         type: string
         default: 'docs/tutorials/snaps-core/packaging-ros-application-as-snap.md'
-      runner_image:
-        description: 'Host runner image; tutorial testing runs in a Workshop VM'
-        required: true
-        type: string
-        default: 'ubuntu-26.04'
       model:
         description: 'Model to drive the tester (provider/model)'
         required: true
         type: string
         default: 'openrouter/moonshotai/kimi-k3'
-  # TODO remove
-  pull_request:
-    branches: [main]
 
 permissions:
   contents: read
@@ -38,7 +30,7 @@ concurrency:
 jobs:
   tutorial-test:
     name: Test tutorial
-    runs-on: ${{ inputs.runner_image || 'ubuntu-26.04' }}
+    runs-on: [self-hosted, linux, jammy, x64, xlarge]
     timeout-minutes: 90
 
     steps:
@@ -62,7 +54,7 @@ jobs:
           model: ${{ inputs.model || 'openrouter/moonshotai/kimi-k3' }}
           timeout: 60m
           openrouter-api-key: ${{ secrets.OPENROUTER_API_KEY }}
-          publish-ticket: ${{ github.event_name != 'pull_request' }}
+          publish-ticket: 'true'
           issue-labels: tutorial-test,documentation
           github-token: ${{ github.token }}
           # Findings are nonblocking; configuration and publication errors are not.
