@@ -3,6 +3,9 @@
 name: DocStunt
 
 on:
+  # Temporary trigger for validating the migration before merging.
+  push:
+    branches: [feat/ai-tutorial-trial]
   schedule:
     # Monthly, on the 1st at 06:00 UTC.
     - cron: '0 6 1 * *'
