@@ -33,7 +33,7 @@ concurrency:
 jobs:
   tutorial-test:
     name: Test tutorial
-    runs-on: [self-hosted, linux, jammy, x64, xlarge]
+    runs-on: self-hosted-linux-amd64-noble-2xlarge
     timeout-minutes: 90
 
     steps:
