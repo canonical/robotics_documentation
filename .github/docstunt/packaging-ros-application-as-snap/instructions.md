@@ -1,8 +1,3 @@
----
-name: packaging-ros-application-as-snap
-description: Known-acceptable deviations for the "Tutorial 1: Packaging our first ROS application as a snap" tutorial test. Use these to avoid re-reporting behaviour that is expected and intentional.
----
-
 # Known deviations: Tutorial 1 — Packaging our first ROS application as a snap
 
 ## Intended audience

@@ -52,7 +52,7 @@ jobs:
         uses: canonical/docstunt-sdk@latest
         with:
           tutorial-path: ${{ inputs.tutorial_path || 'docs/tutorials/snaps-core/packaging-ros-application-as-snap.md' }}
-          skill-path: .github/workflows/tutorial-test/.agents/skills/packaging-ros-application-as-snap/SKILL.md
+          instructions-path: .github/docstunt/packaging-ros-application-as-snap/instructions.md
           workshop-name: docstunt
           model: ${{ inputs.model || 'openrouter/moonshotai/kimi-k3' }}
           timeout: 60m
