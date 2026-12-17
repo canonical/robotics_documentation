@@ -65,6 +65,29 @@ Do not assume Docker networking workarounds or host-runner preparation apply
 inside the VM. If LXD setup or a build fails, report the blocker rather than
 repairing the environment or switching to destructive mode.
 
+## Waiting for long-running builds
+
+Each `snapcraft pack` build in this tutorial takes several minutes. Run
+every build as a **single blocking foreground command** with a generous
+shell timeout (about 30 minutes, e.g. `1800000` ms), not in the background:
+
+```bash
+cd ros2-humble-talker-listener-snap && SNAPCRAFT_BUILD_ENVIRONMENT=lxd snapcraft pack
+```
+
+If a build is already running in the background, wait for it with **one**
+blocking command that returns when the build process exits, then inspect
+its output:
+
+```bash
+tail --pid=<build-pid> -f /dev/null
+```
+
+Do not issue repeated placeholder commands (`true`, `sleep`, `exit 0`,
+empty programs) while a build runs — they cost steps without checking
+anything. One early look at the build output to confirm it started
+correctly is acceptable.
+
 ## Output values that naturally vary
 
 Do not report differences in the following, which vary between runs:
