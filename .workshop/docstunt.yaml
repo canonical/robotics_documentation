@@ -1,0 +1,14 @@
+name: docstunt
+base: ubuntu@26.04
+runtime: lxd-vm
+sdks:
+  - name: opencode
+    channel: "2/stable"
+  - name: docstunt
+    channel: "latest/edge"
+  - name: gh-cli
+    channel: "latest/stable"
+actions:
+  test-tutorial: test-tutorial "$@"
+  review-findings: review-findings "$@"
+  upload-ticket: upload-ticket "$@"
